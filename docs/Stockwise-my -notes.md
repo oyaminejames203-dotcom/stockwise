@@ -121,18 +121,12 @@ Is Stock Available?
 
 ## 3. What’s the difference?
 
-
-
-
-
 | **User journey**                      | **User flow**                              |
 | ------------------------------------- | ------------------------------------------ |
 | Describes the overall experience.     | Describes the specific steps taken.        |
 | Focuses on the user’s goal.           | Focuses on actions, screens and decisions. |
 | Shows what the user wants to achieve. | Shows how the user achieves it.            |
 | Broader and more experience-oriented. | More detailed and interaction-oriented.    |
-
-
 
 ### Simple way to remember
 
@@ -147,8 +141,6 @@ Both are important. A good user journey without a clear user flow can leave user
 
 **3. Pick one must have feature. Quote its done when condition. How would you check it is truly done?**
 
-
-
 I’ll choose **Feature C1 — Product Creation** because it is a Must Have feature and one of the foundations of Stockwise.
 
 ### 1. Exact quote from the PRD
@@ -157,24 +149,41 @@ I’ll choose **Feature C1 — Product Creation** because it is a Must Have feat
 
 **Done when:** A valid product is created for the correct business; invalid negative quantities and prices are rejected. 
 
-Stockwise_PRD_Harmonised(3).md
+*Stockwise_PRD_Harmonised(3).md*
 
 ### 2. How I would check that it is truly done
 
 I would test it using the following scenarios:
 
+  -----------------------------------------------------------------------
+  Test                    Action                  Expected result
+  ----------------------- ----------------------- -----------------------
+  Valid product           Create a product with a Product is created
+                          name, inventory type    successfully.
+                          and measurement unit.   
 
+  Correct business        Create a product while  Product belongs to that
+                          logged in to a business business.
+                          account.                
 
-| **Test**               | **Action**                                                         | **Expected result**                                       |
-| ---------------------- | ------------------------------------------------------------------ | --------------------------------------------------------- |
-| Valid product          | Create a product with a name, inventory type and measurement unit. | Product is created successfully.                          |
-| Correct business       | Create a product while logged in to a business account.            | Product belongs to that business.                         |
-| Negative quantity      | Enter a negative opening quantity.                                 | System rejects the value and does not create the product. |
-| Negative cost          | Enter a negative cost price.                                       | System rejects the value.                                 |
-| Negative selling price | Enter a negative selling price.                                    | System rejects the value.                                 |
-| Persistence            | Create a product, leave the page and return.                       | Product is still visible in the inventory list.           |
-| Business isolation     | Log in as another business owner and check the inventory.          | The first owner’s product is not visible.                 |
+  Negative quantity       Enter a negative        System rejects the
+                          opening quantity.       value and does not
+                                                  create the product.
 
+  Negative cost           Enter a negative cost   System rejects the
+                          price.                  value.
+
+  Negative selling price  Enter a negative        System rejects the
+                          selling price.          value.
+
+  Persistence             Create a product, leave Product is still
+                          the page and return.    visible in the
+                                                  inventory list.
+
+  Business isolation      Log in as another       The first owner's
+                          business owner and      product is not visible.
+                          check the inventory.    
+  -----------------------------------------------------------------------
 
 
 ### What would convince me it is actually done?
@@ -190,8 +199,6 @@ I would also test the validation on the server, not just the form. Otherwise, so
 **My conclusion:** I would only mark Product Creation as complete when valid products can be saved and retrieved, invalid negative values are rejected, and business data remains properly isolated. A screen that looks finished is not proof that the feature works.
 
 **4 Name two things you kept out of your PRD on purpose. Where does each one live instead, and why?**
-
-
 
 I deliberately kept technical implementation details out of the Stockwise PRD because the PRD should explain **what the product must do**, not dictate every detail of how developers build it.
 
@@ -209,22 +216,23 @@ Two examples are:
 
 ### The distinction
 
+  -----------------------------------------------------------------------
+  Document                            Main responsibility
+  ----------------------------------- -----------------------------------
+  PRD                                 What Stockwise should do and why.
 
+  AGENTS.md                           How the coding agent should
+                                      approach implementation.
 
-| **Document**                           | **Main responsibility**                               |
-| -------------------------------------- | ----------------------------------------------------- |
-| PRD                                    | What Stockwise should do and why.                     |
-| AGENTS.md                              | How the coding agent should approach implementation.  |
-| Technical implementation documentation | How the system’s technical components are structured. |
-
-
+  Technical implementation            How the system's technical
+  documentation                       components are structured.
+  -----------------------------------------------------------------------
 
 **My reasoning:** I separated these responsibilities to prevent duplication, conflicting instructions and unnecessary maintenance. The PRD remains the source of truth for product behaviour, while technical documents guide implementation.
 
 This is also consistent with Stockwise PRD Section 9, *Implementation Boundary*. 
 
-Stockwise_PRD_Harmonised(3).md
-
+*Stockwise_PRD_Harmonised(3).md*
 
 
 **5. Quote your migration rule and your Git rule from agent.md. What could go wrong for your users without each one?**
@@ -277,22 +285,22 @@ For Stockwise users, this could mean:
 
 Both rules protect user trust, but in different ways:
 
+  -----------------------------------------------------------------------
+  Rule                                What it protects
+  ----------------------------------- -----------------------------------
+  Migration rule                      Users' business data and database
+                                      integrity.
 
-
-| **Rule**       | **What it protects**                                                     |
-| -------------- | ------------------------------------------------------------------------ |
-| Migration rule | Users’ business data and database integrity.                             |
-| Git rule       | Users from unauthorised or unreviewed code changes reaching the product. |
-
-
+  Git rule                            Users from unauthorised or
+                                      unreviewed code changes reaching
+                                      the product.
+  -----------------------------------------------------------------------
 
 **My takeaway:** A coding agent should not have unrestricted power over a product that stores people’s business records. It needs clear technical boundaries and permission rules.
 
 
 
 **6. Name one conflict your conflict audit found. Which file owns that topic now, and why that file**?
-
-
 
 One conflict found was the **missing-script approval rule** in the original AGENTS.md.
 
@@ -311,8 +319,6 @@ It stated:
 The goal was to give the agent enough freedom to do normal development work without removing important approval safeguards.
 
 **7. Pick one skill. Explain its load when and skip when lines. What happens to your tokens if those lines are removed?**
-
-
 
 I’ll use the **`inventory-stock-lifecycle`** skill.
 
@@ -339,9 +345,8 @@ Both situations waste tokens:
 
 **The bigger lesson:** Skills should load only when relevant. The Load When and Skip When instructions help control how much project context the AI reads, saving tokens while reducing the risk of missing important implementation rules. 
 
+
 **8. Describe the non-happy path your sensitive skill handles. Walk through what the user sees**
-
-
 
 I’ll use the **`business-data-security`** skill, which is the sensitive skill because it protects users’ accounts and private business information.
 
@@ -401,9 +406,8 @@ The skill therefore requires server-side permission checks and tests proving tha
 
 **The key lesson:** Stockwise must protect users’ information even when someone deliberately tries to bypass the normal interface.
 
+
 **9 Why is agent.md in the root folder and not in docs?**
-
-
 
 `AGENTS.md` is placed in the **project root folder** because it contains instructions that guide the AI coding agent across the entire project.
 
@@ -425,8 +429,6 @@ Moving AGENTS.md into `docs/` could make it less discoverable to tools that look
 
 
 **10. Use the tailor shop analogy. In your project, what is the customer's order, what are the shop rules, and what is one sewing recipe?**
-
-
 
 A customer comes into the shop, explains what they want, and the tailor makes it. The tailor also follows shop rules and uses specific sewing techniques to get the work done.
 
@@ -483,10 +485,6 @@ It also explains when to load the skill and when to skip it.
 
 ### The relationship
 
-
-
-
-
 | **Tailoring shop** | **Stockwise**       |
 | ------------------ | ------------------- |
 | Customer’s order   | PRD.md              |
@@ -494,17 +492,12 @@ It also explains when to load the skill and when to skip it.
 | Sewing recipe      | SKILL.md            |
 | Finished garment   | Working application |
 
-
-
 **The main lesson:** The PRD tells the agent what to build, AGENTS.md tells it the rules to follow, and skills give it specialised instructions for doing particular jobs.
-
 All three work together, but they have different responsibilities.
 
 
 
 **11. Name one decision where you chose differently from what the Al suggested. Why did you choose that?**
-
-
 
 One decision was choosing **pnpm as the package manager for Stockwise**.
 
@@ -516,9 +509,9 @@ I chose **pnpm** instead of simply accepting the AI’s recommendation.
 
 **What I learned:** AI can recommend options, but I am still responsible for making and approving the technical decisions for my project.
 
+
+
 **12. Compare your idea note from Step 1 with your final PRD. Name two things that changed and why.**
-
-
 
 Two major things changed between my original idea note and the final PRD:
 
